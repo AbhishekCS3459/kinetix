@@ -68,7 +68,8 @@ fun HomeRouteScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(KinetixColors.Background),
+            .background(KinetixColors.Background)
+            .statusBarsPadding(),
     ) {
         when {
             state.isLoading -> ScreenLoadingSkeleton(modifier = Modifier.statusBarsPadding())

@@ -220,7 +220,7 @@ class FakeDietRepository @Inject constructor(
     private val scenarioController: DemoScenarioController,
 ) : DietRepository {
 
-    private val _snapshot = MutableStateFlow(SampleFixtures.dietSnapshot)
+    private val _snapshot = MutableStateFlow(DietFixtures.dailySnapshot)
 
     override val dietState: Flow<UiDataState<DietDailySnapshot>> =
         combine(_snapshot, scenarioController.scenario) { snapshot, scenario ->

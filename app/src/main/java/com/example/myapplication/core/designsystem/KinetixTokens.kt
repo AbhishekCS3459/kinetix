@@ -44,9 +44,9 @@ object KinetixColors {
     val BorderSubtle = Color.White.copy(alpha = 0.06f)
     val BorderStrong = Color.White.copy(alpha = 0.14f)
 
-    // Functional floating layer only (bottom tab bar & overlays over imagery)
-    val GlassSurface = Color(0xFF16161E).copy(alpha = 0.90f)
-    val ChipSurface = Color(0xFF0D0D12).copy(alpha = 0.62f)
+    // Functional floating layer (opaque bottom tab bar so content never bleeds behind icons)
+    val GlassSurface = Color(0xFF17171F)
+    val ChipSurface = Color(0xFF0D0D12).copy(alpha = 0.72f)
 
     val AccentGradient = Brush.linearGradient(
         colors = listOf(PrimaryBlue, Purple, Magenta)
@@ -66,7 +66,7 @@ object KinetixSpacing {
     val xxl = 24.dp
     val sectionGap = 28.dp
     val ScreenHorizontal = 20.dp
-    val BottomNavClearance = 112.dp
+    val BottomNavClearance = 132.dp
     val MinTouchTarget = 48.dp
 }
 

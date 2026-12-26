@@ -86,14 +86,28 @@ fun ProgressRouteScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(KinetixColors.Background),
+            .background(KinetixColors.Background)
+            .statusBarsPadding(),
     ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = KinetixSpacing.ScreenHorizontal, vertical = 12.dp),
+        ) {
+            Text(stringResource(R.string.progress_title), style = MaterialTheme.typography.displaySmall)
+            Spacer(modifier = Modifier.height(12.dp))
+            SegmentedPillTabs(
+                items = ProgressTab.entries,
+                selectedItem = state.selectedTab,
+                labelProvider = { it.label },
+                onSelect = viewModel::selectTab,
+            )
+        }
         when {
-            state.isLoading -> ScreenLoadingSkeleton(modifier = Modifier.statusBarsPadding())
+            state.isLoading -> ScreenLoadingSkeleton()
             state.errorMessage != null -> Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .statusBarsPadding()
                     .padding(KinetixSpacing.ScreenHorizontal),
                 contentAlignment = Alignment.Center,
             ) {
@@ -106,23 +120,11 @@ fun ProgressRouteScreen(
                     contentPadding = PaddingValues(
                         start = KinetixSpacing.ScreenHorizontal,
                         end = KinetixSpacing.ScreenHorizontal,
-                        top = 12.dp,
+                        top = 6.dp,
                         bottom = KinetixSpacing.BottomNavClearance,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(KinetixSpacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
-                    item(key = "header") {
-                        Column(modifier = Modifier.statusBarsPadding()) {
-                            Text(stringResource(R.string.progress_title), style = MaterialTheme.typography.displaySmall)
-                            Spacer(modifier = Modifier.height(14.dp))
-                            SegmentedPillTabs(
-                                items = ProgressTab.entries,
-                                selectedItem = state.selectedTab,
-                                labelProvider = { it.label },
-                                onSelect = viewModel::selectTab,
-                            )
-                        }
-                    }
 
                     if (state.isOffline) {
                         item(key = "offline") { OfflineBanner(onRetry = viewModel::retry) }

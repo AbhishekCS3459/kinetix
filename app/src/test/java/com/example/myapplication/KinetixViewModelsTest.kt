@@ -52,22 +52,22 @@ class KinetixViewModelsTest {
     fun onboarding_validatesJoinCodeAndAdvancesSteps() = runTest {
         val scenario = FakeDemoScenarioController()
         val memberRepo = FakeMemberRepository(scenario)
-        val vm = OnboardingViewModel(memberRepo)
+        val vm = OnboardingViewModel(memberRepo, androidx.lifecycle.SavedStateHandle())
         advanceUntilIdle()
 
         assertEquals(OnboardingStep.WELCOME, vm.uiState.value.step)
         vm.goToNextStep()
-        assertEquals(OnboardingStep.AUTH_JOIN, vm.uiState.value.step)
+        assertEquals(OnboardingStep.JOIN, vm.uiState.value.step)
 
         vm.updateJoinCode("AB")
+        assertEquals(false, vm.uiState.value.isCurrentStepValid)
         vm.goToNextStep()
-        assertNotNull(vm.uiState.value.validationError)
-        assertEquals(OnboardingStep.AUTH_JOIN, vm.uiState.value.step)
+        assertEquals(OnboardingStep.JOIN, vm.uiState.value.step)
 
         vm.updateJoinCode("KX-IND-2026")
+        assertEquals(true, vm.uiState.value.isCurrentStepValid)
         vm.goToNextStep()
-        assertNull(vm.uiState.value.validationError)
-        assertEquals(OnboardingStep.GOAL, vm.uiState.value.step)
+        assertEquals(OnboardingStep.CONFIRM_GYM, vm.uiState.value.step)
     }
 
     @Test

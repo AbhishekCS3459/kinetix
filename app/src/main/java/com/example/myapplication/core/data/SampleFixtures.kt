@@ -81,7 +81,7 @@ object SampleFixtures {
             bio = "Former track sprinter helping members build stamina, explosive power, and aerobic recovery.",
             branchId = "br-koramangala",
             rating = 4.8f,
-            photoKey = "hiit",
+            photoKey = "lower",
         ),
         Trainer(
             id = "tr-tara",

@@ -17,6 +17,8 @@ fun workoutArtworkRes(artKey: WorkoutArtKey): Int = when (artKey) {
 @DrawableRes
 fun trainerArtworkRes(photoKey: String): Int = when (photoKey) {
     "mobility" -> R.drawable.img_workout_mobility
+    "lower" -> R.drawable.img_workout_lower
+    "hiit" -> R.drawable.img_workout_strength
     else -> R.drawable.img_trainer_studio
 }
 

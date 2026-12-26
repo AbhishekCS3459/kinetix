@@ -61,7 +61,6 @@ import com.example.myapplication.core.designsystem.KinetixColors
 import com.example.myapplication.core.designsystem.KinetixSecondaryButton
 import com.example.myapplication.core.designsystem.KinetixSpacing
 import com.example.myapplication.core.designsystem.OfflineBanner
-import com.example.myapplication.core.designsystem.SampleDataFootnote
 import com.example.myapplication.core.designsystem.ScreenLoadingSkeleton
 import com.example.myapplication.core.designsystem.SettingsListRow
 import com.example.myapplication.core.designsystem.StatusBadge
@@ -90,14 +89,19 @@ fun ProfileRouteScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(KinetixColors.Background),
+            .background(KinetixColors.Background)
+            .statusBarsPadding(),
     ) {
+        Text(
+            text = stringResource(R.string.profile_title),
+            style = MaterialTheme.typography.displaySmall,
+            modifier = Modifier.padding(horizontal = KinetixSpacing.ScreenHorizontal, vertical = 12.dp),
+        )
         when {
-            state.isLoading -> ScreenLoadingSkeleton(modifier = Modifier.statusBarsPadding())
+            state.isLoading -> ScreenLoadingSkeleton()
             state.errorMessage != null -> Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .statusBarsPadding()
                     .padding(KinetixSpacing.ScreenHorizontal),
                 contentAlignment = Alignment.Center,
             ) {
@@ -116,18 +120,11 @@ fun ProfileRouteScreen(
                     contentPadding = PaddingValues(
                         start = KinetixSpacing.ScreenHorizontal,
                         end = KinetixSpacing.ScreenHorizontal,
-                        top = 12.dp,
+                        top = 6.dp,
                         bottom = KinetixSpacing.BottomNavClearance,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(KinetixSpacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
-                    item(key = "header") {
-                        Text(
-                            text = stringResource(R.string.profile_title),
-                            style = MaterialTheme.typography.displaySmall,
-                            modifier = Modifier.statusBarsPadding(),
-                        )
-                    }
 
                     if (state.isOffline) {
                         item(key = "offline") { OfflineBanner(onRetry = viewModel::retry) }
@@ -321,10 +318,6 @@ fun ProfileRouteScreen(
                                 StatusBadge("Switch", Icons.Rounded.AutoAwesome, KinetixColors.BlueText)
                             }
                         }
-                    }
-
-                    item(key = "sample_footer") {
-                        SampleDataFootnote(modifier = Modifier.padding(horizontal = 4.dp))
                     }
 
                     item(key = "replay") {
