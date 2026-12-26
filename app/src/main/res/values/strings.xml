@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">Kinetix</string>
+    <string name="sample_data_footer">Demo mode · Fictional sample data</string>
+    <string name="sample_data_badge">Sample data</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_done">Done</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_start_workout">Start Workout</string>
+    <string name="action_view_details">Details</string>
+    <string name="action_close">Close</string>
+
+    <string name="chip_exercises">%1$d exercises</string>
+    <string name="chip_kcal">%1$d kcal</string>
+    <string name="chip_minutes">%1$d min</string>
+    <string name="media_meta_line">%1$d min · %2$d kcal · %3$d exercises</string>
+
+    <string name="state_error_title">Something went wrong</string>
+    <string name="offline_banner_message">You\'re offline. Showing cached sample data.</string>
+    <string name="diet_disclaimer">Guidance from gym professionals for general fitness only — not medical advice or treatment.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_workout">Workout</string>
+    <string name="nav_diet">Diet</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="onboarding_slide_1_title">Your Next-Gen Gym Companion</string>
+    <string name="onboarding_slide_1_desc">Personalized training blocks, branch coaching, and real progress tracking built for every session.</string>
+    <string name="onboarding_slide_2_title">Train With Precision &amp; Pace</string>
+    <string name="onboarding_slide_2_desc">Structured workouts, live set logging, built-in rest timers, and clear coach form cues.</string>
+    <string name="onboarding_slide_3_title">Fuel Smarter Every Day</string>
+    <string name="onboarding_slide_3_desc">Simple macro guidance from gym professionals, smart food swaps, and private progress check-ins.</string>
+
+    <string name="home_greeting">Hi %1$s,</string>
+    <string name="home_headline">Let\'s start training</string>
+    <string name="home_todays_workout">Today\'s Workout</string>
+    <string name="home_nutrition_today">Nutrition Today</string>
+    <string name="home_trainer_note">Trainer Note</string>
+    <string name="home_progress_snapshot">Weekly Snapshot</string>
+    <string name="home_next_session">Next Session</string>
+    <string name="home_no_workout_title">No workout assigned yet</string>
+    <string name="home_no_workout_desc">Your branch coach hasn\'t published today\'s session yet. Check back soon or explore mobility drills.</string>
+    <string name="home_no_trainer_title">No trainer assigned</string>
+    <string name="home_no_trainer_desc">Pick a coach from your branch in Profile to receive personalized notes and targets.</string>
+    <string name="home_membership_pending">Membership pending branch approval</string>
+
+    <string name="workout_title">Training Plan</string>
+    <string name="workout_tab_plan">Plan</string>
+    <string name="workout_tab_schedule">Schedule</string>
+    <string name="workout_tab_history">History</string>
+    <string name="workout_no_plan_title">No workout plan yet</string>
+    <string name="workout_no_plan_desc">Once your coach assigns a program, your weekly schedule and exercises will appear here.</string>
+    <string name="workout_empty_history_title">No completed sessions</string>
+    <string name="workout_empty_history_desc">Finish an active workout session to record sets, volume, and calories burned.</string>
+    <string name="workout_summary_title">Session Complete</string>
+    <string name="workout_summary_subtitle">Logged locally to your sample history</string>
+
+    <string name="diet_title">Nutrition Guide</string>
+    <string name="diet_add_meal">Log Meal</string>
+    <string name="diet_no_plan_title">No diet guidance assigned</string>
+    <string name="diet_no_plan_desc">Request a meal framework from your gym coach or tap Log Meal to track your own intake.</string>
+    <string name="diet_trainer_targets">Trainer Targets</string>
+    <string name="diet_member_logged">You Logged</string>
+    <string name="diet_substitutions">Smart Substitutions</string>
+
+    <string name="progress_title">Your Progress</string>
+    <string name="progress_tab_overview">Overview</string>
+    <string name="progress_tab_measures">Measures</string>
+    <string name="progress_tab_photos">Photos</string>
+    <string name="progress_log_weight">Log Weight</string>
+    <string name="progress_photos_consent_title">Private Progress Photos</string>
+    <string name="progress_photos_consent_desc">Photos stay private on this device by default and are never shared with trainers unless you explicitly turn sharing on.</string>
+    <string name="progress_enable_photos">I Consent · Unlock Private Vault</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_demo_states">Preview App States</string>
+    <string name="profile_demo_states_desc">Switch scenarios to test loading, offline, empty, pending, and error UI.</string>
+    <string name="profile_sign_out">Replay Onboarding</string>
+</resources>
